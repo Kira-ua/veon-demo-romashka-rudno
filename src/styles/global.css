@@ -1,0 +1,68 @@
+/* Base: reset, type, focus, shared shapes and the two booking buttons. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-color: var(--color-muted) var(--color-plaster); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.5; font-synthesis: none; text-rendering: optimizeLegibility; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h2 { font-size: var(--text-h2); line-height: 1.08; letter-spacing: -.02em; }
+h3 { font-size: var(--text-h3); line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+::selection { background: var(--color-pink); color: var(--color-text); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.skip-link { position: absolute; left: var(--space-md); top: -100px; z-index: 600; padding: var(--space-sm) var(--space-md); background: var(--color-text); color: var(--color-bg); }
+.skip-link:focus { top: var(--space-md); }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--space-section); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.dark { --color-focus: var(--color-pink); background: var(--color-text); color: var(--color-bg); }
+
+/* Sum in the display face; the hryvnia sign always comes from the body face. */
+.price { font-variant-numeric: tabular-nums; font-family: var(--font-display); font-size: var(--text-price); line-height: 1; white-space: nowrap; }
+.price__cur { font-family: var(--font-body); font-size: .8em; }
+.price__from { font-family: var(--font-body); font-size: var(--text-body); }
+
+/* Two ways to book: round and filled is online, square and outlined is the phone. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-sm); min-height: 52px; padding: var(--space-xs) var(--space-lg); border: var(--line) solid transparent; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+.btn svg { flex: none; width: 1.25rem; height: 1.25rem; }
+.btn:active { transform: translateY(1px); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.btn--online { border-radius: var(--radius-round); background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--online:hover, .btn--online:active { background: var(--color-accent-dark); }
+.btn--phone { background: var(--color-bg); color: var(--color-text); border-color: var(--color-text); }
+.btn--phone:hover, .btn--phone:active { background: var(--color-text); color: var(--color-bg); }
+.btn--pink { background: var(--color-pink); color: var(--color-text); }
+.btn--pink:hover, .btn--pink:active { background: var(--color-peach); color: var(--color-text); }
+.btn--small { min-height: 44px; padding-inline: var(--space-md); font-size: var(--text-small); }
+.btn--large { min-height: 60px; }
+
+.link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: .3em; transition: text-decoration-color 200ms var(--ease-out); }
+.link:hover { text-decoration-color: transparent; }
+.link:active { transform: translateY(1px); }
+
+/* FutureLink: a page that comes later. Weaker than a real link, with a note on hover and focus. */
+.future-link { position: relative; display: inline-flex; align-items: center; min-height: 32px; cursor: default; color: var(--color-muted); }
+.dark .future-link { color: var(--color-muted-dark); }
+.future-link__note[aria-hidden="true"] { position: absolute; left: 0; bottom: 100%; white-space: nowrap; padding: var(--space-xs) var(--space-sm); font-size: var(--text-small); line-height: 1.2; background: var(--color-bg); color: var(--color-text); opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-out); z-index: 20; }
+.future-link:hover .future-link__note { opacity: 1; transition-delay: 300ms; }
+.future-link:focus-visible .future-link__note { opacity: 1; }
+
+/* Everything on the page hangs from the rail. The item clips its own top, so a lowered shape comes from behind the rail. */
+.hung { clip-path: inset(0 -1rem -1rem -1rem); }
+.js [data-reveal] .hung > * { transition: transform var(--dur) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--step, 0ms)); }
+.js [data-reveal]:not(.is-visible) .hung > * { transform: translateY(-24px); }
+
+@media (min-width: 768px) { [data-reveal] { --step: 60ms; } }
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: 96px; }
+  .js [data-bar]:not(.is-on) { visibility: hidden; transform: translateY(100%); transition-delay: 0s, 200ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal]:not(.is-visible) .hung > * { transform: none; }
+}

@@ -1,0 +1,107 @@
+---
+import Mark from "./Mark.astro";
+import BookOnline from "./BookOnline.astro";
+import BookPhone from "./BookPhone.astro";
+import { NAV, PHONE, PHONE_HREF, HOURS, STREET } from "../data/salon";
+---
+<header class="header" data-header>
+  <div class="header__row">
+    <a class="brand" href="#hero" aria-label="Ромашка, місце краси. На початок сторінки">
+      <Mark />
+      <span><span class="brand__name">РОМАШКА</span><span class="brand__tag">місце краси</span></span>
+    </a>
+    <nav class="nav" aria-label="Розділи сторінки" data-rec="R-001">
+      <ul>{NAV.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul>
+    </nav>
+    <a class="header__phone" href={PHONE_HREF} aria-label={`Зателефонувати ${PHONE}`}>{PHONE}</a>
+    <BookOnline class="btn--small header__book" />
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Меню</button>
+    <a class="menu-btn menu-btn--nojs" href="#footer-nav">Меню</a>
+  </div>
+  <span class="mark" aria-hidden="true"></span>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu__top">
+    <span class="brand__name">РОМАШКА</span>
+    <button class="menu-btn" type="button" data-close>Закрити</button>
+  </div>
+  <div class="menu__body">
+    <nav aria-label="Меню"><ul>{NAV.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul></nav>
+    <div class="menu__book">
+      <BookOnline />
+      <BookPhone>Стрижки: {PHONE}</BookPhone>
+    </div>
+    <p class="menu__info">{HOURS.map((h) => <span>{h.days} {h.time}</span>)}<span>{STREET}, Рудно</span></p>
+  </div>
+</dialog>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 300; background: var(--color-bg); border-bottom: var(--rail) solid var(--color-text); }
+  .header__row { display: flex; align-items: center; gap: var(--space-md); height: calc(var(--header-h) - var(--rail)); width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+  .brand { display: flex; align-items: center; gap: var(--space-xs); min-height: 48px; margin-right: auto; text-decoration: none; }
+  .brand__name { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.1; }
+  .brand__tag { display: block; font-size: var(--text-small); line-height: 1.2; color: var(--color-muted); }
+  .nav, .header__phone, .header :global(.header__book), .mark { display: none; }
+  .menu-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-xs); margin-right: calc(-1 * var(--space-xs)); border: 0; background: none; color: inherit; font: 600 1rem/1 var(--font-body); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; cursor: pointer; transition: text-decoration-color 200ms var(--ease-out); }
+  .menu-btn:hover { text-decoration-color: transparent; }
+  .menu-btn:active { transform: translateY(1px); }
+  :global(.js) .menu-btn--nojs, :global(html:not(.js)) button.menu-btn { display: none; }
+
+  .menu[open] { display: flex; flex-direction: column; }
+  .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-bg); color: var(--color-text); }
+  .menu__top { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding-inline: var(--space); background: var(--color-bg); border-bottom: var(--rail) solid var(--color-text); }
+  .menu__body { overflow-y: auto; display: grid; align-content: start; gap: var(--space-lg); padding: var(--space-md) var(--space) var(--space-xl); }
+  .menu li a { display: flex; align-items: center; min-height: 52px; font-family: var(--font-display); font-size: 1.5rem; text-decoration: none; }
+  .menu li a:hover { color: var(--color-accent); }
+  .menu li a:active { transform: translateY(1px); }
+  .menu__book { display: grid; gap: var(--space-sm); max-width: 26rem; }
+  .menu__info { display: grid; color: var(--color-muted); }
+
+  @media (min-width: 640px) {
+    .header__phone, .header :global(.header__book) { display: inline-flex; }
+    .header__phone { align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .header__phone:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .header__phone:active { transform: translateY(1px); }
+  }
+  @media (min-width: 1200px) {
+    .header__row { gap: var(--space-lg); }
+    .nav { display: block; }
+    .nav ul { display: flex; gap: clamp(.75rem, 1.4vw, 1.5rem); }
+    .nav a { display: flex; align-items: center; min-height: 48px; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+    .nav a:hover, .nav a[aria-current] { color: var(--color-accent); }
+    .nav a:active { transform: translateY(1px); }
+    .header__phone { font-size: .9375rem; }
+    .header .menu-btn { display: none; }
+    /* Effect 3: a small ball on the rail shows the current section. */
+    :global(.js) .mark { display: block; position: absolute; left: 0; bottom: calc(-.5 * var(--rail) - 7px); width: 14px; height: 14px; border-radius: var(--radius-round); background: var(--color-accent); transform: translateX(calc(var(--mark-x, -40px) - 50%)); transition: transform 300ms var(--ease-out); }
+  }
+</style>
+
+<script>
+  // Menu on narrow screens: a native modal dialog gives the focus trap, Esc and focus return.
+  const menu = document.querySelector<HTMLDialogElement>("#menu")!;
+  const header = document.querySelector<HTMLElement>("[data-header]")!;
+  header.querySelector("button.menu-btn")!.addEventListener("click", () => menu.showModal());
+  menu.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a, [data-close]")) menu.close();
+  });
+  window.matchMedia("(min-width: 1200px)").addEventListener("change", (e) => { if (e.matches && menu.open) menu.close(); });
+
+  // Section mark on the rail.
+  const brand = header.querySelector<HTMLElement>(".brand svg")!;
+  const links = new Map([...header.querySelectorAll<HTMLAnchorElement>(".nav a")].map((a) => [a.hash.slice(1), a]));
+  let current = "hero";
+  const place = () => {
+    const box = (links.get(current) ?? brand).getBoundingClientRect();
+    header.style.setProperty("--mark-x", `${Math.round(box.left + box.width / 2)}px`);
+  };
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) current = e.target.id;
+    links.forEach((a, id) => id === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    place();
+  }, { rootMargin: "-35% 0px -64% 0px" });
+  document.querySelectorAll("main > section[id]").forEach((s) => spy.observe(s));
+  window.addEventListener("resize", place, { passive: true });
+  document.fonts?.ready.then(place);
+</script>

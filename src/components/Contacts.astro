@@ -1,0 +1,71 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { BOOKING_URL, HOURS, INSTAGRAM_URL, MAP_URL, PHONE_HREF } from "../data/salon";
+---
+<Section id="contacts" rec="R-002" class="contacts">
+  <div class="container contacts__grid">
+    <div class="contacts__text">
+      <h2 id="contacts-title">Рудно, вул.&nbsp;Володимира Великого,&nbsp;6а</h2>
+      <dl class="hours">{HOURS.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>
+      <p>Біля будівлі можна припаркуватися.</p>
+      <ul class="links">
+        <li><a class="link" href={MAP_URL} target="_blank" rel="noopener">Прокласти маршрут<span class="visually-hidden">, відкриється в новій вкладці</span></a></li>
+        <li><a class="link" href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram salon__romashka<span class="visually-hidden">, відкриється в новій вкладці</span></a></li>
+      </ul>
+    </div>
+    <div class="pair">
+      <div class="pair__item">
+        <a class="big big--ball" href={BOOKING_URL} target="_blank" rel="noopener">
+          <Icon name="calendar" /><span class="big__main">Записатися онлайн</span><span class="big__note">Лазер, нігті, брови, вії, віск, проколювання вух</span><span class="visually-hidden">, відкриється в новій вкладці</span>
+        </a>
+      </div>
+      <div class="pair__item">
+        <a class="big big--mirror" href={PHONE_HREF}>
+          <Icon name="phone" /><span class="big__main">096&nbsp;490 53&nbsp;55</span><span class="big__note">Зателефонувати, щоб записатися на стрижку, укладку чи фарбування</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .contacts { background: var(--color-pink); border-top: var(--rail) solid var(--color-text); }
+  .contacts__grid { display: grid; gap: 0 var(--space-2xl); }
+  .contacts__text { padding-top: var(--space-2xl); }
+  .hours { display: grid; gap: var(--space-xs); margin-block: var(--space-lg); font-family: var(--font-display); font-size: var(--text-h3); }
+  .hours div { display: flex; gap: var(--space-md); }
+  .hours dt { min-width: 4.2em; }
+  .links { margin-top: var(--space-sm); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-xl) var(--space-2xl); }
+  .big { position: relative; margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-sm); text-align: center; text-decoration: none; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+  .big :global(svg) { width: 2rem; height: 2rem; }
+  .big__main { font-family: var(--font-display); font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); line-height: 1.1; }
+  .big__note { max-width: 24ch; line-height: 1.35; }
+  .big:active { transform: translateY(1px); }
+  .big--ball { width: min(300px, 100%); aspect-ratio: 1; padding: var(--space-lg); border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); }
+  .big--ball:hover { background: var(--color-accent-dark); }
+  .big--mirror { width: min(280px, 100%); min-height: 300px; padding: var(--space-lg); border: var(--line) solid var(--color-text); background: var(--color-bg); }
+  .big--mirror:hover { background: var(--color-text); color: var(--color-bg); }
+  @media (min-width: 640px) {
+    .big--ball { width: 300px; }
+    .big--mirror { width: 280px; }
+    .pair { grid-template-columns: auto auto; justify-content: center; align-items: start; gap: var(--gap); padding-block: var(--space-xl) var(--space-2xl); }
+  }
+  @media (min-width: 1200px) {
+    .contacts__grid { grid-template-columns: minmax(0, 1fr) auto; }
+    .contacts__text { padding-block: var(--space-3xl); }
+    .contacts__text h2 { font-size: min(var(--text-h2), 3.3vw); }
+    .pair { padding-block: 0 var(--space-3xl); }
+    .big { margin-top: var(--thread); }
+    .big::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--thread); background: var(--color-text); }
+    .big--mirror::before { height: calc(var(--thread) + var(--line)); }
+    .big--ball { --thread: 72px; }
+    .big--mirror { --thread: 128px; }
+  }
+  @media (min-width: 1200px) {
+    .big--ball { width: 340px; }
+    .big--mirror { width: 290px; min-height: 390px; }
+    .big--mirror .big__main { font-size: 1.625rem; }
+  }
+</style>

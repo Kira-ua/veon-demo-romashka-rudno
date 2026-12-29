@@ -1,0 +1,66 @@
+/* Hallmark · shape: rail with hanging directions, then price switcher · genre: playful · theme: custom · job: book · idea: "Round books online, rectangular calls the salon" · vibe: "grey plaster, pink paper balls, black rail"
+ * paper: #F8F6F7 and #DAD7D9 · accent: #BC1467 · display: Prosto One · body: Wix Madefor Text · hero: the hall photo flush left, directions hang from the rail, H1 at the lower right · nav: rail with a moving section mark · footer: dark band with the large name · imagery: client photos · signature: a ball that turns into a mirror
+ * axes: grey/geometric-display/fuchsia · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, six shapes compete with the headline; only the laser ball is fuchsia and the headline is set at 80px */
+/* Hallmark · waive 44c · custom run, the photo is flush with the left edge and full height · the hall photo hangs from the same rail as the shapes, so it starts at the header and not beside the headline */
+/* Hallmark · dismissed 23 · posture committed, the laser ball is a declared fuchsia surface and the main accent of the concept */
+/* Hallmark · answered F4 · one primary: online booking is always round and filled; pink is the same button on black and fuchsia, the outlined one is the phone */
+/* Hallmark · waive 39b · only the two first-screen booking buttons are 60px, every other control is 44 to 52px · the concept sets 60px for the two ways to book, the main action of the first screen */
+/* Hallmark · answered F3 · every h1, h2 and h3 is balanced by one rule in global.css */
+/* Hallmark · answered F6 · .price sets tabular figures and its parts inherit them */
+/* Hallmark · answered F17 · a hanging mirror with a two-word name and one word for the way to book, 120px by the concept */
+/* Client design tokens, only from design/concept.md. */
+:root {
+  --color-bg: #F8F6F7;
+  --color-plaster: #DAD7D9;
+  --color-text: #171416;
+  --color-muted: #575054;
+  --color-accent: #BC1467;
+  --color-accent-ink: #F8F6F7;
+  --color-accent-dark: #8F0D4D;
+  --color-pink: #F4A6C0;
+  --color-peach: #F5BFAE;
+  --color-muted-dark: #C9C2C6;
+  --color-focus: var(--color-text);
+
+  --font-display: "Prosto One", "Prosto Fallback", system-ui, sans-serif;
+  --font-body: "Wix Madefor Text", "Wix Fallback", system-ui, sans-serif;
+
+  --text-h1: clamp(2.3rem, 12vw, 3.2rem);
+  --text-h1-sub: clamp(1.15rem, 5.65vw, 1.6rem);
+  --text-h2: clamp(1.6rem, 8vw, 2.125rem);
+  --text-figure: clamp(2.75rem, 14.4vw, 3.5rem);
+  --text-price: 1.75rem;
+  --text-h3: clamp(1.375rem, 1.3rem + .3vw, 1.5rem);
+  --text-body: clamp(1rem, .97rem + .12vw, 1.0625rem);
+  --text-small: .875rem;
+
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-section: clamp(4.5rem, 3rem + 6.5vw, 9rem);
+  --space: clamp(1.25rem, .6rem + 2.7vw, 2.5rem);
+  --gap: 1.5rem;
+
+  --radius: 0;
+  --radius-round: 999px;
+  --rail: 4px;
+  --line: 2px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --container: 1360px;
+  --header-h: 64px;
+}
+@media (min-width: 768px) { :root { --text-figure: clamp(4rem, 2.4rem + 4vw, 5.5rem); --text-h2: clamp(2.5rem, 1.1rem + 3vw, 3.5rem); } }
+@media (min-width: 1200px) {
+  :root {
+    --text-h1: clamp(4.4rem, 5.56vw, 5rem);
+    --text-h1-sub: clamp(1.9rem, 2.5vw, 2.25rem);
+    --header-h: 76px;
+  }
+}

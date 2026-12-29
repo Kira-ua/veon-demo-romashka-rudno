@@ -1,0 +1,65 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import BookOnline from "./BookOnline.astro";
+import romaniia from "../assets/img/master-romaniia.webp";
+import khrystyna from "../assets/img/master-khrystyna.webp";
+import marianaLashes from "../assets/img/master-mariana-lashes.webp";
+import oksana from "../assets/img/master-oksana.webp";
+import marianaNails from "../assets/img/master-mariana-nails.webp";
+import olena from "../assets/img/master-olena.webp";
+
+// W-F006. Two different masters are called Мар’яна: the speciality always stands beside the name.
+const people = [
+  { name: "Романія", does: "Лазерна епіляція, манікюр, педикюр", img: romaniia, thread: 40 },
+  { name: "Христина", does: "Манікюр, педикюр, лазерна епіляція", img: khrystyna, thread: 88 },
+  { name: "Мар’яна", does: "Нарощення та ламінування вій, 7 років досвіду", img: marianaLashes, thread: 24 },
+  { name: "Оксана", does: "Манікюр, педикюр, нарощення нігтів, брови", img: oksana, thread: 72 },
+  { name: "Мар’яна", does: "Манікюр і педикюр", img: marianaNails, thread: 32 },
+  { name: "Олена", does: "Манікюр, педикюр, нарощення нігтів", img: olena, thread: 96 },
+];
+---
+<Section id="masters" rec="R-003,R-012" class="masters section">
+  <div class="container"><h2 id="masters-title">Шість майстрів, до яких можна записатися онлайн</h2></div>
+  <div class="line">
+    <ul class="people" data-reveal>
+      {people.map((p, i) => (
+        <li class="hung" style={`--i:${i};--thread:${p.thread}px`}>
+          <div class="person">
+            <Picture src={p.img} formats={["avif"]} fallbackFormat="webp" widths={[200, 300, 420]} sizes="(min-width: 768px) 200px, 150px" quality={70} alt={`${p.name}: ${p.does.toLowerCase()}`} loading="lazy" />
+            <h3>{p.name}</h3>
+            <p>{p.does}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="container masters__book"><BookOnline /><p>Майстра оберете у&nbsp;формі запису.</p></div>
+</Section>
+
+<style>
+  .masters { background: var(--color-plaster); }
+  h2 { max-width: 20ch; }
+  .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); margin-top: var(--space-xl); }
+  .people li { border-top: var(--rail) solid var(--color-text); }
+  .person { padding: 0 var(--space-sm); text-align: center; }
+  .person :global(img) { width: min(150px, 100%); border-radius: 50%; }
+  .person :global(picture) { position: relative; display: block; width: fit-content; margin: 0 auto var(--space-md); padding-top: calc(var(--thread) * .5); }
+  .person :global(picture)::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: calc(var(--thread) * .5 + 2px); background: var(--color-text); }
+  .person p { margin: var(--space-xs) auto 0; max-width: 28ch; font-size: .9375rem; line-height: 1.4; }
+  .masters__book { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-2xl); }
+
+  @media (min-width: 768px) {
+    .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .person :global(img) { width: 200px; }
+    .person :global(picture) { padding-top: var(--thread); }
+    .person :global(picture)::before { height: calc(var(--thread) + 2px); }
+  }
+  @media (min-width: 1200px) {
+    .line { margin-top: var(--space-2xl); border-top: var(--rail) solid var(--color-text); }
+    .people { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap); width: min(100% - 2 * var(--space), var(--container)); margin: 0 auto; }
+    .people li { border-top: 0; }
+    .person { padding: 0; }
+    .person :global(img) { width: min(200px, 100%); }
+  }
+</style>

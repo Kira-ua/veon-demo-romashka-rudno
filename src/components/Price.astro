@@ -1,0 +1,5 @@
+---
+interface Props { value: number; from?: boolean; class?: string; }
+const { value, from, class: cls } = Astro.props;
+---
+<span class:list={["price", cls]}>{from && <span class="price__from">від </span>}{value}<span class="price__cur">&nbsp;₴</span></span>

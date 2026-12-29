@@ -1,0 +1,37 @@
+---
+import displayFont from "../assets/fonts/prosto-one-cyrillic-400-normal.woff2?url";
+
+interface Props { lang: string; title: string; description: string; }
+const { lang, title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#F8F6F7" />
+    <meta name="robots" content="noindex" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  @import "../styles/tokens.css";
+  @import "../styles/fonts.css";
+  @import "../styles/global.css";
+</style>

@@ -1,0 +1,187 @@
+---
+import Section from "./Section.astro";
+import BookOnline from "./BookOnline.astro";
+import BookPhone from "./BookPhone.astro";
+import Price from "./Price.astro";
+import { GROUPS, HOURS, PHONE } from "../data/salon";
+---
+<Section id="services" rec="R-002,R-010,R-012" class="section">
+  <div class="container">
+    <div class="head">
+      <h2 id="services-title">Ціни та тривалість</h2>
+      <p>Перукарські послуги записуємо телефоном, решту&nbsp;— онлайн.</p>
+    </div>
+
+    <div class="tabs" data-tabs aria-label="Напрями">
+      {GROUPS.map((g, i) => (
+        <a class:list={["tab", g.tone === "mirror" ? "tab--phone" : "tab--online"]} id={`tab-${g.id}`} href={`#service-${g.id}`} data-panel={`service-${g.id}`} data-first={i === 0 ? "" : undefined}>
+          <span class="tab__name">{g.name}</span>
+          <span class="tab__how">{g.tone === "mirror" ? "телефоном" : "онлайн"}</span>
+        </a>
+      ))}
+    </div>
+
+    {GROUPS.map((g, i) => {
+      const phone = g.tone === "mirror";
+      return (
+        <div class:list={["panel", i === 0 && "is-active"]} id={`service-${g.id}`} data-kind={phone ? "mirror" : "ball"}>
+          <div class:list={["form", `form--${g.tone}`]}>
+            <h3>{g.name}</h3>
+            {g.masters && <p>{g.masters.map((m) => <span class="form__line">{m}</span>)}</p>}
+            {phone ? (
+              <>
+                <p>На стрижку, укладку та фарбування записуємо телефоном.</p>
+                <BookPhone>Зателефонувати<br />{PHONE}</BookPhone>
+                <p class="form__note">{HOURS.map((h) => <span class="form__line">{h.days} {h.time}</span>)}</p>
+              </>
+            ) : (
+              <>
+                <BookOnline pink={g.tone === "accent"} />
+                <p class="form__note">Відкриється форма запису WLaunch</p>
+              </>
+            )}
+          </div>
+          <ul class="rows">
+            {g.rows.map((r) => (
+              <li>
+                <span class="rows__name">{r.name}{r.note && <span class="rows__note">{r.note}</span>}</span>
+                {r.time && <span class="rows__time">{r.time}</span>}
+                {r.price && <Price value={r.price} from={r.from} />}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+</Section>
+
+<style>
+  :global(#services-title) { scroll-margin-top: var(--space-lg); }
+  .head { display: grid; gap: var(--space-md); }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); margin-block: var(--space-xl) var(--space-lg); scroll-margin-top: calc(var(--header-h) + var(--space-md)); }
+  .tab { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: var(--space-xs); border: var(--line) solid transparent; text-align: center; text-decoration: none; line-height: 1.2; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+  .tab__name { font-weight: 600; font-size: .9375rem; }
+  .tab__how { font-size: var(--text-small); }
+  .tab--online { border-radius: var(--radius-round); background: var(--color-pink); }
+  .tab--phone { background: var(--color-bg); border-color: var(--color-text); }
+  .tab--online:hover { background: var(--color-peach); }
+  .tab--phone:hover { background: var(--color-plaster); }
+  .tab:active { transform: translateY(1px); }
+  .tab--online[aria-selected="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+  .tab--phone[aria-selected="true"] { background: var(--color-text); color: var(--color-bg); }
+
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .panel + .panel { margin-top: var(--space-xl); }
+  :global(.js) .panel:not(.is-active) { display: none; }
+  :global(.js) .panel + .panel { margin-top: 0; }
+
+  /* The big form: painted on two clipped layers, so the text and focus rings are never cut. */
+  .form { --ball: inset(0 round 48px); --mirror: inset(0 round 0px); --glass: inset(2px round 0px); --glass-from: inset(2px round 46px);
+    position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); padding: var(--space-xl) var(--space-md); text-align: center; }
+  .form::before, .form::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+  .form::before { background: var(--fill); clip-path: var(--ball); }
+  .form::after { display: none; background: var(--color-bg); clip-path: var(--glass); }
+  .form--accent { --fill: var(--color-accent); --color-focus: var(--color-bg); color: var(--color-accent-ink); }
+  .form--pink { --fill: var(--color-pink); }
+  .form--peach { --fill: var(--color-peach); }
+  .form--white { --fill: var(--color-plaster); }
+  .form--mirror { --fill: var(--color-text); }
+  .form--mirror::before { clip-path: var(--mirror); }
+  .form--mirror::after { display: block; }
+  .form__line { display: block; }
+  .form__note { font-size: var(--text-small); }
+
+  .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-md); border-bottom: 1px solid var(--color-plaster); }
+  .rows__name { grid-column: 1 / -1; font-size: 1.125rem; }
+  .rows__note { display: block; font-size: var(--text-small); color: var(--color-muted); }
+  .rows__time { color: var(--color-muted); }
+
+  /* Effect 2: when the way to book changes, the ball becomes a mirror and back. */
+  @media (prefers-reduced-motion: no-preference) {
+    .panel.is-morphing .form::before { animation: to-ball 400ms var(--ease-out); }
+    .panel.is-morphing .form--mirror::before { animation-name: to-mirror; }
+    .panel.is-morphing .form--mirror::after { animation: to-glass 400ms var(--ease-out); }
+  }
+  @keyframes to-ball { from { clip-path: var(--mirror); } }
+  @keyframes to-mirror { from { clip-path: var(--ball); } }
+  @keyframes to-glass { from { clip-path: var(--glass-from); } }
+
+  @media (min-width: 768px) {
+    .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .rows li { grid-template-columns: minmax(0, 1fr) 7rem 8rem; padding-block: var(--space-lg); }
+    .rows__name { grid-column: auto; font-size: 1.25rem; }
+    .rows__note { grid-column: auto; }
+    .rows :global(.price) { grid-column: 3; text-align: right; }
+  }
+  @media (min-width: 1024px) {
+    .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+    .head p { justify-self: end; }
+    .panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+    .form { --ball: inset(0 round 50%); --mirror: inset(0 9% round 0px); --glass: inset(3px calc(9% + 3px) round 0px); --glass-from: inset(3px round 50%); width: min(100%, 440px); aspect-ratio: 1; padding: var(--space-2xl); }
+    .rows { border-top: 1px solid var(--color-plaster); }
+  }
+  @media (min-width: 1200px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: var(--space-2xl); } .tab { padding-inline: var(--space-xs); } }
+</style>
+
+<script>
+  // Links become tabs once scripting runs; without it every group stays on the page.
+  const list = document.querySelector<HTMLElement>("[data-tabs]")!;
+  const tabs = [...list.querySelectorAll<HTMLAnchorElement>("a")];
+  const panelOf = (t: HTMLAnchorElement) => document.getElementById(t.dataset.panel!)!;
+  let active = tabs[0];
+
+  const select = (tab: HTMLAnchorElement) => {
+    const before = panelOf(active), after = panelOf(tab);
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      panelOf(t).classList.toggle("is-active", on);
+    }
+    after.classList.toggle("is-morphing", before.dataset.kind !== after.dataset.kind);
+    active = tab;
+  };
+
+  list.setAttribute("role", "tablist");
+  tabs.forEach((t) => {
+    t.setAttribute("role", "tab");
+    t.setAttribute("aria-controls", t.dataset.panel!);
+    const p = panelOf(t);
+    p.setAttribute("role", "tabpanel");
+    p.setAttribute("aria-labelledby", t.id);
+  });
+  select(active);
+
+  list.addEventListener("click", (e) => {
+    const tab = (e.target as Element).closest<HTMLAnchorElement>("a");
+    if (!tab) return;
+    e.preventDefault();
+    select(tab);
+  });
+  list.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const i = tabs.indexOf(active), n = tabs.length;
+    const to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (e.key === " ") { e.preventDefault(); return; }
+    if (to === undefined) return;
+    e.preventDefault();
+    select(tabs[(to + n) % n]);
+    active.focus();
+  });
+
+  // A shape on the first screen opens its group; so does a direct link to a group.
+  const open = (id: string, focus: boolean) => {
+    const tab = tabs.find((t) => t.dataset.panel === id);
+    if (!tab) return;
+    select(tab);
+    document.querySelector("#services-title")!.scrollIntoView();
+    if (focus) tab.focus({ preventScroll: true });
+  };
+  document.querySelectorAll<HTMLAnchorElement>("a[data-service]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    open(a.hash.slice(1), true);
+  }));
+  if (location.hash.startsWith("#service-")) open(location.hash.slice(1), false);
+  window.addEventListener("hashchange", () => open(location.hash.slice(1), false));
+</script>

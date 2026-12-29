@@ -1,0 +1,8 @@
+---
+// Section shell: id from the veon-concept `sections` list, data-rec links to the recommendations.
+interface Props { id: string; rec?: string; class?: string; [scope: string]: unknown; }
+const { id, rec, class: cls, ...scope } = Astro.props; // scope: the style scope attribute of the parent
+---
+<section {...scope} id={id} data-rec={rec} class={cls} aria-labelledby={`${id}-title`}>
+  <slot />
+</section>

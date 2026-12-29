@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Laser from "../components/Laser.astro";
+import Masters from "../components/Masters.astro";
+import Salon from "../components/Salon.astro";
+import Faq from "../components/Faq.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import BookBar from "../components/BookBar.astro";
+import { FAQ, INSTAGRAM_URL } from "../data/salon";
+
+const title = "Салон краси «Ромашка» у Рудному: лазер, манікюр, стрижки";
+const description = "Лазерна епіляція, манікюр, педикюр, брови, вії та стрижки в салоні «Ромашка», Рудно. Ціни й тривалість на сайті, запис онлайн або 096 490 53 55.";
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BeautySalon", name: "Ромашка", telephone: "+380964905355",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Володимира Великого, 6а", addressLocality: "Рудно", addressRegion: "Львівська область", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "19:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "16:00" },
+      ],
+      sameAs: [INSTAGRAM_URL],
+    },
+    { "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Services />
+  <Laser />
+  <Masters />
+  <Salon />
+  <Faq />
+  <Contacts />
+  <Fragment slot="footer"><Footer /><BookBar /></Fragment>
+</Base>

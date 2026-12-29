@@ -1,0 +1,38 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import manicure from "../assets/img/manicure.webp";
+import laserRoom from "../assets/img/laser-room.webp";
+import pedicure from "../assets/img/pedicure.webp";
+const zones = [
+  { img: manicure, name: "Зал манікюру", alt: "Зал манікюру «Ромашки»: три робочі столи біля вікон, під стелею рожеві паперові прикраси", sizes: "(min-width: 1360px) 550px, (min-width: 768px) 40vw, 90vw" },
+  { img: laserRoom, name: "Кабінет лазерної епіляції", alt: "Кабінет лазерної епіляції: апарат FENIX і дзеркало, у якому видно кушетку", sizes: "(min-width: 1360px) 440px, (min-width: 768px) 32vw, 44vw" },
+  { img: pedicure, name: "Місце для педикюру", alt: "Місце для педикюру: крісло зі світлим хутряним покривалом, ванночка й лампа", sizes: "(min-width: 1360px) 320px, (min-width: 768px) 24vw, 44vw" },
+];
+---
+<Section id="salon" rec="R-003" class="salon section">
+  <div class="container">
+    <h2 id="salon-title">Так виглядає салон на&nbsp;Володимира Великого,&nbsp;6а</h2>
+    <div class="mirrors">
+      {zones.map((z) => (
+        <figure>
+          <Picture src={z.img} formats={["avif"]} fallbackFormat="webp" widths={[360, 560, z.img.width]} sizes={z.sizes} quality={66} alt={z.alt} loading="lazy" />
+          <figcaption>{z.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  h2 { max-width: 22ch; }
+  .mirrors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); align-items: start; margin-top: var(--space-xl); }
+  .mirrors figure:first-child { grid-column: 1 / -1; }
+  .mirrors :global(img) { width: 100%; border: var(--rail) solid var(--color-text); }
+  figcaption { margin-top: var(--space-sm); }
+  @media (min-width: 768px) {
+    .mirrors { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap: var(--gap); }
+    .mirrors figure:first-child { grid-column: auto; }
+  }
+  @media (min-width: 1200px) { .mirrors { margin-top: var(--space-2xl); } }
+</style>

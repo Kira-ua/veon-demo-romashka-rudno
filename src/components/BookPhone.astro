@@ -1,0 +1,8 @@
+---
+// Phone booking: always square and outlined.
+import Icon from "./Icon.astro";
+import { PHONE_HREF } from "../data/salon";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a class:list={["btn btn--phone", cls]} href={PHONE_HREF}><Icon name="phone" /><span><slot /></span></a>

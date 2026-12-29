@@ -1,0 +1,10 @@
+---
+// Online booking: always round and filled, always WLaunch in a new tab. Never used for hair services.
+import Icon from "./Icon.astro";
+import { BOOKING_URL } from "../data/salon";
+interface Props { class?: string; pink?: boolean; }
+const { class: cls, pink } = Astro.props;
+---
+<a class:list={["btn btn--online", pink && "btn--pink", cls]} href={BOOKING_URL} target="_blank" rel="noopener">
+  <Icon name="calendar" />Записатися онлайн<span class="visually-hidden">, відкриється в новій вкладці</span>
+</a>

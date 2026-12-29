@@ -1,0 +1,33 @@
+---
+import Section from "./Section.astro";
+import { FAQ } from "../data/salon";
+---
+<Section id="faq" rec="R-002" class="faq">
+  <div class="container faq__grid">
+    <h2 id="faq-title">Перед візитом</h2>
+    <div class="list">
+      {FAQ.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M4 12h16" /><path class="v" d="M12 4v16" /></svg></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(#faq) { scroll-margin-top: var(--space-2xl); }
+  .faq { padding-bottom: var(--space-section); }
+  .faq__grid { display: grid; gap: var(--space-lg); }
+  .list { border-top: var(--line) solid var(--color-text); }
+  details { border-bottom: 1px solid var(--color-muted-dark); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; padding-block: var(--space-md); font-family: var(--font-display); font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.2; cursor: pointer; list-style: none; transition: color 200ms var(--ease-out); }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--color-accent); }
+  summary:active { transform: translateY(1px); }
+  summary svg { flex: none; }
+  details[open] .v { display: none; }
+  details p { max-width: 60ch; padding-bottom: var(--space-lg); }
+  @media (min-width: 1024px) { .faq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); } }
+</style>

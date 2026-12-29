@@ -1,0 +1,11 @@
+/* Local WOFF2 subsets (SIL OFL 1.1, licences beside the files). The hryvnia sign lives in cyrillic-ext. */
+@font-face { font-family: "Prosto One"; font-weight: 400; font-display: swap; src: url("../assets/fonts/prosto-one-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+2116; }
+@font-face { font-family: "Prosto One"; font-weight: 400; font-display: swap; src: url("../assets/fonts/prosto-one-latin-400-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026; }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 400; font-display: swap; src: url("../assets/fonts/wix-madefor-text-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116; }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 400; font-display: swap; src: url("../assets/fonts/wix-madefor-text-latin-400-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026; }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 400; font-display: swap; src: url("../assets/fonts/wix-madefor-text-cyrillic-ext-400-normal.woff2") format("woff2"); unicode-range: U+20B4; }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 600; font-display: swap; src: url("../assets/fonts/wix-madefor-text-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+2116; }
+@font-face { font-family: "Wix Madefor Text"; font-weight: 600; font-display: swap; src: url("../assets/fonts/wix-madefor-text-latin-600-normal.woff2") format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026; }
+/* Fallbacks with the same average width, so the swap does not move the layout. */
+@font-face { font-family: "Prosto Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 124.7%; ascent-override: 75.4%; descent-override: 23.7%; line-gap-override: 0%; }
+@font-face { font-family: "Wix Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 103.3%; ascent-override: 97.6%; descent-override: 24.4%; line-gap-override: 0%; }

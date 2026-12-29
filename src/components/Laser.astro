@@ -1,0 +1,56 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import BookOnline from "./BookOnline.astro";
+import FutureLink from "./FutureLink.astro";
+import Price from "./Price.astro";
+import machine from "../assets/img/laser-machine.webp";
+import { GROUPS, SOON } from "../data/salon";
+const zones = GROUPS[0].rows.filter((r) => r.price);
+---
+<Section id="laser" rec="R-003,R-012" class="laser dark">
+  <div class="container laser__grid">
+    <div class="laser__text">
+      <h2 id="laser-title">Лазерна епіляція у&nbsp;Рудному на&nbsp;апараті <span class="nowrap">FENIX FIREFLY</span> 2400W</h2>
+      <ul class="zones">
+        {zones.map((z) => <li><Price value={z.price!} class="zones__price" /><span class="zones__name">{z.name}<span>{z.time}</span></span></li>)}
+      </ul>
+      <ul class="terms">
+        <li>Апарат має вбудовану систему охолодження.</li>
+        <li>Для чоловіків&nbsp;— наразі лише пахви.</li>
+        <li>Повний перелік зон&nbsp;— у&nbsp;формі запису.</li>
+        <li>Процедуру роблять Романія та&nbsp;Христина.</li>
+      </ul>
+      <div class="laser__book">
+        <BookOnline pink />
+        <FutureLink note={SOON}>Докладніше про лазерну епіляцію</FutureLink>
+      </div>
+    </div>
+    <div class="laser__photo">
+      <Picture src={machine} formats={["avif"]} fallbackFormat="webp" widths={[480, 768, 1000, 1400]} sizes="(min-width: 1360px) 580px, (min-width: 1024px) 41vw, 100vw" quality={62} alt="Діодний лазер FENIX у кабінеті «Ромашки»: чорний екран, білий корпус і маніпула" loading="lazy" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .laser { overflow: clip; }
+  .laser__text { padding-block: var(--space-section); }
+  .zones { margin-top: var(--space-xl); }
+  .zones li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-lg); padding-block: var(--space-md); border-bottom: 1px solid var(--color-muted); }
+  .zones :global(.zones__price) { font-size: var(--text-figure); }
+  .zones :global(.zones__price .price__cur) { font-size: .5em; }
+  .zones__name { margin-left: auto; text-align: right; font-size: 1.125rem; }
+  .zones__name span { display: block; color: var(--color-muted-dark); font-size: var(--text-body); }
+  .terms { display: grid; gap: var(--space-xs) var(--gap); margin-top: var(--space-lg); color: var(--color-muted-dark); }
+  .laser__book { display: grid; justify-items: start; gap: var(--space-md); margin-top: var(--space-xl); }
+  .laser__photo { margin-inline: calc(-1 * var(--space)); }
+  .laser__photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; }
+
+  @media (min-width: 768px) { .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .laser__photo :global(img) { aspect-ratio: 5 / 4; object-position: 50% 30%; } }
+  @media (min-width: 1024px) {
+    .laser__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); }
+    .laser__photo { position: relative; margin-inline: 0 calc(-1 * var(--space)); }
+    .laser__photo :global(img) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .laser__book { display: flex; align-items: center; gap: var(--space-lg); }
+  }
+</style>

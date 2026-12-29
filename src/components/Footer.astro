@@ -1,0 +1,36 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { GROUPS, HOURS, INSTAGRAM_URL, NAV, PHONE, PHONE_HREF, SOON, STREET } from "../data/salon";
+const pages = ["Лазерна епіляція", "Лазерне фотоомолодження", ...GROUPS.slice(1).map((g) => g.name)];
+---
+<footer class="footer dark" data-footer>
+  <div class="container">
+    <p class="footer__name">РОМАШКА<span>місце краси</span></p>
+    <div class="footer__grid">
+      <nav id="footer-nav" aria-label="Розділи сторінки, внизу"><ul>{NAV.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}</ul></nav>
+      <ul>
+        <li><a href={PHONE_HREF}>{PHONE}</a></li>
+        <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener">Instagram<span class="visually-hidden">, відкриється в новій вкладці</span></a></li>
+        <li class="footer__plain">{HOURS.map((h) => <span>{h.days} {h.time}</span>)}</li>
+        <li class="footer__plain"><span>{STREET}</span><span>смт Рудно, Львівська область</span></li>
+      </ul>
+      <ul>
+        {pages.map((p) => <li><FutureLink note={SOON}>{p}</FutureLink></li>)}
+        <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-2xl) var(--space-xl); }
+  .footer__name { font-family: var(--font-display); font-size: clamp(2.6rem, 14vw, 11.5rem); line-height: 1; letter-spacing: -.02em; }
+  .footer__name span { display: block; margin-top: var(--space-sm); font-family: var(--font-body); font-size: var(--text-body); letter-spacing: 0; color: var(--color-muted-dark); }
+  .footer__grid { display: grid; gap: var(--space-xl) var(--gap); margin-top: var(--space-2xl); }
+  a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: .3em; }
+  a:active { transform: translateY(1px); }
+  .footer__plain { padding-top: var(--space-sm); color: var(--color-muted-dark); }
+  .footer__plain span { display: block; }
+  @media (min-width: 768px) { .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

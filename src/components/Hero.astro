@@ -1,0 +1,138 @@
+---
+import { getImage } from "astro:assets";
+import Section from "./Section.astro";
+import BookOnline from "./BookOnline.astro";
+import BookPhone from "./BookPhone.astro";
+import hall from "../assets/img/hall.webp";
+import hallWide from "../assets/img/hall-wide.webp";
+import { GROUPS, HOURS, PHONE, STREET } from "../data/salon";
+
+// Art direction: a wide crop for the phone, the full height of the hall for the desktop.
+const set = (src: ImageMetadata, format: "avif" | "webp", widths: number[]) => getImage({ src, format, widths, quality: format === "avif" ? 55 : 72 });
+const [wideA, wideW, tallA, tallW] = await Promise.all([
+  set(hallWide, "avif", [480, 780, 900]), set(hallWide, "webp", [480, 780, 900]),
+  set(hall, "avif", [600, 900]), set(hall, "webp", [600, 900]),
+]);
+const tall = "(min-width: 768px)";
+---
+<Section id="hero" rec="R-002,R-003,R-006,R-011" class="hero">
+  <div class="hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-title"><span class="hero__lead">Салон краси у&nbsp;Рудному:</span> <span class="hero__sub">лазерна епіляція, манікюр і&nbsp;стрижки</span></h1>
+      <div class="hero__book" data-hero-book data-rec="R-002">
+        <BookOnline class="btn--large" />
+        <BookPhone class="btn--large">Стрижки: {PHONE}</BookPhone>
+      </div>
+    </div>
+    <picture class="hero__photo" data-rec="R-003,R-006">
+      <source media={tall} type="image/avif" srcset={tallA.srcSet.attribute} sizes="(min-width: 1200px) 600px, 42vw" width="900" height="1269" />
+      <source media={tall} type="image/webp" srcset={tallW.srcSet.attribute} sizes="(min-width: 1200px) 600px, 42vw" width="900" height="1269" />
+      <source type="image/avif" srcset={wideA.srcSet.attribute} sizes="100vw" width="900" height="720" />
+      <img src={wideW.src} srcset={wideW.srcSet.attribute} sizes="100vw" width="900" height="720" fetchpriority="high" decoding="async" alt="Перукарський зал «Ромашки»: чорні крісла, ряд прямокутних дзеркал і рожеві паперові кулі під стелею" />
+    </picture>
+    <ul class="hang" aria-label="Напрями салону" data-rec="R-011">
+      {GROUPS.map((g, i) => (
+        <li class:list={["hung", `hang__${g.id}`]} style={`--i:${i}`}>
+          <a class:list={["shape", `shape--${g.tone}`]} href={`#service-${g.id}`} data-service={g.id}>
+            <span>{g.name}</span>{g.tone === "mirror" && <span class="shape__how">телефоном</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="hero__meta">
+      <p>{HOURS.map((h) => <span>{h.days} {h.time}</span>)}</p>
+      <p><span>{STREET}</span><span>Рудно, Львівська область</span></p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero { background: var(--color-plaster); }
+  .hero__text { padding: var(--space-lg) var(--space) var(--space-md); }
+  .hero__lead { display: block; font-size: var(--text-h1); line-height: 1.02; letter-spacing: -.02em; }
+  .hero__sub { display: block; margin-top: var(--space-xs); font-size: var(--text-h1-sub); line-height: 1.2; }
+  .hero__book { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+  .hero__book :global(.btn) { min-height: 52px; }
+  .hero__photo { display: block; }
+  .hero__photo img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+
+  .hang { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hang li { border-top: var(--rail) solid var(--color-text); }
+  .shape { --size: 108px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: var(--size); height: var(--size); margin: var(--thread) auto var(--space-md); padding: var(--space-xs); border-radius: 50%; text-align: center; text-decoration: none; font-size: var(--text-small); font-weight: 600; line-height: 1.2; transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
+  .shape::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: var(--thread); background: var(--color-text); }
+  .shape--accent { background: var(--color-accent); color: var(--color-accent-ink); }
+  .shape--pink { background: var(--color-pink); }
+  .shape--peach { background: var(--color-peach); }
+  .shape--white { background: var(--color-bg); }
+  .shape--mirror { border: var(--line) solid var(--color-text); border-radius: 0; background: var(--color-bg); }
+  .shape--mirror::before { height: calc(var(--thread) + var(--line)); }
+  .shape__how { margin-top: var(--space-2xs); font-weight: 400; }
+  .shape:hover { background: var(--color-text); color: var(--color-bg); }
+  .shape--accent:hover { background: var(--color-accent-dark); }
+  .shape:active { transform: translateY(1px); }
+  .hang__laser { --thread: 20px; } .hang__nails { --thread: 36px; } .hang__brows { --thread: 12px; }
+  .hang__wax { --thread: 28px; } .hang__ears { --thread: 12px; } .hang__hair { --thread: 24px; }
+  .hang__ears .shape { --size: 116px; font-size: .8125rem; }
+
+  .hero__meta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md) var(--space) var(--space-xl); font-size: var(--text-small); }
+  .hero__meta span { display: block; }
+
+  @media (max-width: 359px) { .hang { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  @media (min-width: 768px) {
+    .hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .hero__photo { grid-row: 1 / 3; grid-column: 1; position: relative; min-height: 480px; }
+    .hero__photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 85% 20%; }
+    .hero__text { grid-column: 2; align-self: end; }
+    .hero__book { justify-items: start; }
+    .hero__meta { grid-column: 2; grid-row: 2; font-size: var(--text-body); }
+    .hang { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-bottom: var(--space-lg); }
+    .shape { --size: 116px; }
+    .hang__laser { --thread: 32px; } .hang__nails { --thread: 64px; } .hang__wax { --thread: 80px; } .hang__hair { --thread: 48px; }
+  }
+
+  @media (min-width: 1200px) {
+    .hero__grid { width: min(100%, 1440px); margin-inline: auto; grid-template-columns: clamp(432px, calc(432px + (100vw - 1280px) * .3), 480px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-height: min(calc(100svh - var(--header-h)), 52rem); }
+    .hero__photo { grid-row: 1 / 4; }
+    .hang { grid-column: 2; grid-row: 1; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 var(--space-xl); }
+    .hang li { border-top: 0; }
+    .hero__text { grid-row: 2; padding: var(--space-lg) var(--space-xl) 0; }
+    .hero__sub { margin-top: var(--space-md); }
+    .hero__book { display: flex; margin-top: var(--space-lg); }
+    .hero__book :global(.btn) { min-height: 60px; font-size: 1.0625rem; }
+    .hero__meta { grid-row: 3; padding: var(--space-lg) var(--space-xl) var(--space-xl); grid-template-columns: auto auto; justify-content: start; column-gap: var(--space-2xl); }
+    .shape { --k: .86; --size: calc(var(--d) * var(--k)); margin-block: var(--thread) 0; }
+    .hang__laser { --thread: 56px; } .hang__nails { --thread: 132px; } .hang__brows { --thread: 34px; }
+    .hang__wax { --thread: 150px; } .hang__ears { --thread: 24px; } .hang__hair { --thread: 92px; }
+    .hang__laser .shape { --d: 184px; padding-inline: var(--space-xl); font-size: 1.125rem; }
+    .hang__nails .shape { --d: 132px; }
+    .hang__brows .shape, .hang__wax .shape { --d: 116px; }
+    .hang__ears .shape { --size: max(120px, 124px * var(--k)); }
+    .hang__hair .shape { --d: 120px; height: calc(162px * var(--k)); }
+  }
+  @media (min-width: 1400px) { .shape { --k: 1; } }
+  /* Tall desktop screens: longer threads keep the hang and the headline together. */
+  @media (min-width: 1400px) and (min-height: 860px) {
+    .hang__laser { --thread: 96px; } .hang__nails { --thread: 172px; } .hang__brows { --thread: 74px; }
+    .hang__wax { --thread: 190px; } .hang__ears { --thread: 64px; } .hang__hair { --thread: 132px; }
+  }
+
+  /* Effect 1: the hang comes down from the rail once. The headline, buttons and photo stand still. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hang:not(.is-still) .shape { animation: lower 500ms var(--ease-out) calc(var(--i) * 60ms) backwards; --from: -20px; }
+    @media (min-width: 768px) { .hang:not(.is-still) .shape { animation-duration: 700ms; --from: -40px; } }
+  }
+  @keyframes lower { from { transform: translateY(var(--from)); } }
+</style>
+
+<script>
+  // On the wide layout the hang stands above the headline, so it also comes first for the keyboard.
+  const text = document.querySelector(".hero__text")!;
+  const photo = document.querySelector(".hero__photo")!;
+  const hang = document.querySelector(".hang")!;
+  const wide = window.matchMedia("(min-width: 1200px)");
+  const order = () => wide.matches ? text.before(hang) : photo.after(hang);
+  if (wide.matches) order();
+  // Moving the list would replay its entrance, so after the first load it stands still.
+  wide.addEventListener("change", () => { hang.classList.add("is-still"); order(); });
+</script>
